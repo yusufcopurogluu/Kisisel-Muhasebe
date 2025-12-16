@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kişisel Muhasebe Programı</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- SheetJS (xlsx) kütüphanesi Excel export için -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- jsPDF kütüphanesi PDF export için -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 Kişisel Muhasebe Programı</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Gelir/Gider Ekleme Formu -->
+            <section class="form-section">
+                <h2>Yeni İşlem Ekle</h2>
+                <form id="transactionForm">
+                    <div class="form-group">
+                        <label for="type">İşlem Tipi:</label>
+                        <select id="type" required>
+                            <option value="gelir">Gelir</option>
+                            <option value="gider">Gider</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Tutar (₺):</label>
+                        <input type="number" id="amount" step="0.01" min="0" required placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Açıklama:</label>
+                        <input type="text" id="description" required placeholder="İşlem açıklaması">
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Tarih:</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Ekle</button>
+                </form>
+            </section>
+
+            <!-- İşlemler Listesi -->
+            <section class="transactions-section">
+                <h2>İşlemler</h2>
+                <div class="filter-row" style="margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+                    <label for="monthFilter" style="font-weight:600; color:#555;">Ay:</label>
+                    <select id="monthFilter">
+                        <option value="all">Tümü</option>
+                        <option value="0">Ocak</option>
+                        <option value="1">Şubat</option>
+                        <option value="2">Mart</option>
+                        <option value="3">Nisan</option>
+                        <option value="4">Mayıs</option>
+                        <option value="5">Haziran</option>
+                        <option value="6">Temmuz</option>
+                        <option value="7">Ağustos</option>
+                        <option value="8">Eylül</option>
+                        <option value="9">Ekim</option>
+                        <option value="10">Kasım</option>
+                        <option value="11">Aralık</option>
+                    </select>
+                    <label for="yearFilter" style="font-weight:600; color:#555; margin-left:8px;">Yıl:</label>
+                    <select id="yearFilter">
+                        <option value="all">Tümü</option>
+                    </select>
+                </div>
+                <div id="transactionsList" class="transactions-list">
+                    <p class="empty-message">Henüz işlem eklenmedi.</p>
+                </div>
+            </section>
+
+            <!-- Hesap Özeti -->
+            <section class="summary-section">
+                <h2>Hesap Özeti</h2>
+                <div class="summary-cards">
+                    <div class="summary-card income">
+                        <h3>Toplam Gelir</h3>
+                        <p class="amount" id="totalIncome">0.00 ₺</p>
+                    </div>
+                    <div class="summary-card expense">
+                        <h3>Toplam Gider</h3>
+                        <p class="amount" id="totalExpense">0.00 ₺</p>
+                    </div>
+                    <div class="summary-card balance">
+                        <h3>Bakiye</h3>
+                        <p class="amount" id="balance">0.00 ₺</p>
+                    </div>
+                </div>
+                <div class="export-buttons">
+                    <button id="exportPDF" class="btn btn-export">PDF Olarak İndir</button>
+                    <button id="exportExcel" class="btn btn-export">Excel Olarak İndir</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
